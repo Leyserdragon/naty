@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Naty</title>
+</head>
+<body>
+    <!-- Overlay de login que pide contraseña -->
+    <div id="login-overlay" aria-hidden="false">
+        <div class="login-box" role="dialog" aria-labelledby="login-title">
+            <h2 id="login-title">Acceso</h2>
+            <p>Introduce la contraseña para entrar:</p>
+            <form id="loginForm">
+                <input id="passwordInput" type="password" placeholder="Contraseña" aria-label="Contraseña" required />
+                <div class="error" id="loginError" aria-live="polite"></div>
+                <button id="submitBtn" type="submit">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="xmas-card">
+        <div class="front"></div>
+        <div class="back"></div>
+        <audio controls loop autoplay>
+            <source src="Mariah Carey - All I Want for Christmas Is You (Make My Wish Come True Edition).mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        (function(){
+            const PASSWORD = 'La wera'; // Contraseña exacta
+            const storageKey = 'xmas_unlocked';
+            const overlay = document.getElementById('login-overlay');
+            const form = document.getElementById('loginForm');
+            const input = document.getElementById('passwordInput');
+            const error = document.getElementById('loginError');
+
+            function unlock(){
+                sessionStorage.setItem(storageKey, 'true');
+                overlay.style.display = 'none';
+                overlay.setAttribute('aria-hidden','true');
+            }
+
+            function lock(){
+                overlay.style.display = 'flex';
+                overlay.setAttribute('aria-hidden','false');
+                input.focus();
+            }
+
+            document.addEventListener('DOMContentLoaded', function(){
+                if(sessionStorage.getItem(storageKey) === 'true'){
+                    overlay.style.display = 'none';
+                    overlay.setAttribute('aria-hidden','true');
+                } else {
+                    lock();
+                }
+            });
+
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                error.textContent = '';
+                const val = input.value || '';
+                if(val === PASSWORD){
+                    unlock();
+                } else {
+                    error.textContent = 'Contraseña incorrecta';
+                    input.value = '';
+                    input.focus();
+                }
+            });
+
+            input.addEventListener('input', function(){ error.textContent = ''; });
+        })();
+    </script>
+</body>
+</html>
